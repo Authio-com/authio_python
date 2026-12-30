@@ -6,6 +6,7 @@ from urllib.parse import quote
 
 import httpx
 
+from ._version import __version__
 from .types import Membership, Organization, Session, User
 
 
@@ -100,7 +101,7 @@ class Authio:
     def _request(self, method: str, path: str, body: dict[str, Any] | None = None) -> Any:
         headers = {
             "authorization": f"Bearer {self.api_key}",
-            "user-agent": "authio-python/0.1.0",
+            "user-agent": f"authio-python/{__version__}",
         }
         resp = self._http.request(
             method, self.base_url + path, headers=headers, json=body
